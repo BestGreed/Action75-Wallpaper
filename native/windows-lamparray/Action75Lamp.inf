@@ -1,0 +1,57 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+DriverVer=11/29/2026,0.0.5.0
+CatalogFile=Action75LampRgb.cat
+PnpLockdown=1
+
+[DestinationDirs]
+DriverCopy=13
+
+[SourceDisksNames]
+1=%Media%
+
+[SourceDisksFiles]
+Action75LampRgb.sys=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...22621
+
+[Models.NTamd64.10.0...22621]
+%Device%=Install,ROOT\ACTION75LAMPRGB
+
+[Install.NT]
+CopyFiles=DriverCopy
+
+[DriverCopy]
+Action75LampRgb.sys
+
+[Install.NT.HW]
+AddReg=Hardware
+
+[Hardware]
+HKR,,"LowerFilters",0x00010000,"vhf"
+HKR,,"Security",0x00000000,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GR;;;IU)"
+
+[Install.NT.Services]
+AddService=Action75LampRgb,0x00000002,Service
+
+[Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\Action75LampRgb.sys
+
+[Install.NT.Wdf]
+KmdfService=Action75LampRgb,Framework
+
+[Framework]
+KmdfLibraryVersion=1.33
+
+[Strings]
+Provider="Action75 Prototype"
+Device="Action75 HMD Backlight"
+Media="Action75 LampArray Prototype"
